@@ -23,6 +23,7 @@ def main():
     codes = sorted({r["country"] for r in ctry}); ci = {c: i for i, c in enumerate(names)}; ki = {c: i for i, c in enumerate(codes)}
     meta_p = os.path.join(HERE, "data", "meta.json")
     data = {"meta": json.load(open(meta_p)) if os.path.exists(meta_p) else {},
+            "cr": json.load(open(os.path.join(HERE, "data", "cr.json"))) if os.path.exists(os.path.join(HERE, "data", "cr.json")) else None,
             "camps": names, "ctry": codes,
             "c": [[r["date"], ci[r["campaign"]]] + [n(r[m]) for m in MET] for r in camp],
             "k": [[r["date"], ci[r["campaign"]], ki[r["country"]], n(r["conversions"])] for r in ctry]}
